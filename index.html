@@ -1,26 +1,192 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="An interactive computational exploration of dual Chow polynomials of matroids and posets by Faizan Ali.">
-<title>DUAL / CHOW — A Computational Research Lab</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>DUAL CHOW LAB — Interactive Poset Explorer</title>
 <style>
-:root{--bg:#070910;--panel:#101522;--panel2:#151d2d;--line:#29344b;--text:#eef3ff;--muted:#9ca9c2;--cyan:#70e1dc;--violet:#a99bff;--gold:#f3cb83;--pink:#f39bc9;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#192044 0,transparent 35%),radial-gradient(ellipse at 0% 40%,#102a32 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16;position:sticky;top:0;background:#080b13d9;backdrop-filter:blur(16px);z-index:10}.logo{font:700 14px var(--mono);letter-spacing:.12em}.logo b{color:var(--cyan)}nav{display:flex;gap:24px;font-size:13px;color:var(--muted)}nav a{color:var(--muted)}.hero{min-height:660px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:90px 0 80px;position:relative}.eyebrow,.kicker{font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}h1{font-size:clamp(48px,7vw,86px);line-height:.98;letter-spacing:-.065em;margin:22px 0}h1 span{display:block;color:transparent;background:linear-gradient(100deg,var(--cyan),var(--violet) 60%,var(--pink));background-clip:text}.lead{max-width:610px;color:#b4bfd3;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border:1px solid #ffffff26;border-radius:7px;background:#ffffff0a;color:var(--text);font-size:13px}.btn.primary{background:linear-gradient(100deg,#65d8d0,#9b8eff);color:#071014;border:0;font-weight:750}.micro{font:11px var(--mono);color:#74829d}.visual{height:420px;border:1px solid #ffffff1b;border-radius:16px;background:linear-gradient(145deg,#151e30cc,#0c111dcc);position:relative;overflow:hidden;box-shadow:0 30px 100px #0008}.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(black,transparent)}canvas{position:absolute;inset:0;width:100%;height:100%}.floatlabel{position:absolute;padding:9px 12px;border:1px solid #ffffff25;background:#0b1220d9;backdrop-filter:blur(10px);border-radius:7px;font:11px var(--mono);color:#cbd6e9}.fl1{top:25px;left:22px}.fl2{right:20px;top:45%}.fl3{bottom:22px;left:25%}.section{padding:88px 0;border-top:1px solid #ffffff16}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}.section h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.04em;line-height:1.1;margin:10px 0}.sectionhead p{max-width:470px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:linear-gradient(145deg,#141c2b,#0e1420);border:1px solid #ffffff17;border-radius:12px;padding:23px;min-height:170px}.num{font:11px var(--mono);color:var(--cyan)}.card h3{margin:15px 0 7px;font-size:18px}.card p{color:var(--muted);font-size:14px;margin:0}.lab{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}.controls,.result{border:1px solid #ffffff1b;border-radius:12px;background:#101725;padding:24px}.controls label{display:block;font:11px var(--mono);color:var(--muted);margin:16px 0 7px;text-transform:uppercase;letter-spacing:.1em}select{width:100%;padding:12px;background:#080e19;color:var(--text);border:1px solid #35435d;border-radius:7px;font:13px var(--mono)}.result{background:radial-gradient(ellipse at 90% 0%,#28254d,#111827 55%)}.resulttop{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font:11px var(--mono)}.poly{font:clamp(28px,4vw,43px) var(--mono);color:var(--cyan);margin:38px 0 12px;letter-spacing:-.06em;overflow-wrap:anywhere}.roots{font:13px var(--mono);color:#c8d3e8}.note{font-size:12px;color:#8998b3;margin-top:24px;border-top:1px solid #ffffff18;padding-top:14px}.pill{display:inline-block;border:1px solid #70e1dc55;color:var(--cyan);padding:4px 8px;border-radius:99px;font:10px var(--mono)}.paper{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}.paperbox{border-left:2px solid var(--violet);padding:5px 0 5px 22px}.paperbox strong{font-size:19px}.paperbox p{color:var(--muted)}.formula{padding:28px;border:1px solid #ffffff1b;background:#0e1420;border-radius:10px;font:19px var(--mono);color:var(--gold);text-align:center;margin-top:20px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{padding:17px;border-top:1px solid var(--cyan);background:#ffffff07}.step b{font:11px var(--mono);color:var(--cyan)}.step p{font-size:13px;color:var(--muted)}.foot{padding:32px 0 55px;color:#8290a9;font:11px var(--mono);display:flex;justify-content:space-between;gap:20px;border-top:1px solid #ffffff18}.disclaimer{font-size:12px;color:#8290a9;max-width:850px}.glow{color:var(--gold)}@media(max-width:800px){.hero{grid-template-columns:1fr;padding:65px 0}.visual{height:330px}.grid{grid-template-columns:1fr}.lab,.paper{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.sectionhead{display:block}.sectionhead p{margin-top:15px}nav{gap:12px;font-size:11px}}@media(max-width:480px){nav a:nth-child(2),nav a:nth-child(4){display:none}.wrap{width:min(100% - 30px,1160px)}.steps{grid-template-columns:1fr}.hero{min-height:auto}.foot{display:block}.foot span{display:block;margin-top:8px}}
+:root{--bg:#080b12;--panel:#101722;--panel2:#0c121c;--line:#233044;--muted:#8d9bb0;--text:#eaf1fb;--cyan:#69e4ed;--violet:#a78bfa;--lime:#b7f477;--orange:#ffbd78;--pink:#fb83b5;--shadow:0 18px 60px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#17314a 0,transparent 34%),radial-gradient(ellipse at 95% 10%,#2b1e4b 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,select{font:inherit}button{cursor:pointer}a{color:var(--cyan);text-decoration:none}.wrap{max-width:1440px;margin:auto;padding:24px clamp(14px,3vw,42px) 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:8px 0 18px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.15em;font-size:13px}.mark{width:36px;height:36px;border:1px solid #5bd8e877;border-radius:11px;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 28px #55ddeb22}.toplinks{display:flex;gap:18px;color:var(--muted);font-size:12px}
+.hero{padding:42px 0 30px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,70px);line-height:.98;letter-spacing:-.055em;margin:12px 0 16px;max-width:850px}.hero h1 span{color:var(--cyan)}.hero p{color:#aebbd0;max-width:720px;margin:0;font-size:16px}.hero-note{border:1px solid #34465f;background:linear-gradient(135deg,#12202d,#17142b);padding:18px;border-radius:16px;box-shadow:var(--shadow)}.hero-note strong{display:block;color:var(--lime);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}.hero-note p{font-size:13px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 18px}.toolbar label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}.selectwrap{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.selectwrap select{background:transparent;border:0;color:var(--text);outline:none;min-width:155px}.selectwrap option{background:#101722}.btn{border:1px solid #34445a;color:var(--text);background:#151f2d;padding:9px 13px;border-radius:10px;font-size:12px;font-weight:700;transition:.2s}.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}.btn.primary{background:#173b48;border-color:#3b9ba7;color:#c9fbff}.btn.active{border-color:var(--lime);color:var(--lime);background:#1d3022}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.metric{background:linear-gradient(145deg,#111b28,#0c121c);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}.metric small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}.metric strong{display:block;font-size:23px;letter-spacing:-.03em;margin-top:3px;overflow-wrap:anywhere}.metric em{font-style:normal;color:var(--cyan);font-size:11px}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:16px;align-items:stretch}.panel{background:linear-gradient(155deg,#111a27f5,#0c121bf7);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}.panelhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panelhead h2{font-size:14px;margin:0;letter-spacing:.02em}.panelhead p{font-size:11px;color:var(--muted);margin:3px 0 0}.tag{font-size:10px;color:var(--cyan);border:1px solid #4ecad455;background:#15303a;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.graphwrap{position:relative;height:550px;background-image:radial-gradient(#26374b 1px,transparent 1px);background-size:24px 24px}.graphwrap svg{width:100%;height:100%;touch-action:none;cursor:grab}.graphwrap svg.dragging{cursor:grabbing}.graphbg{fill:transparent}.edge{stroke:#40516a;stroke-width:1.5;opacity:.8;transition:.2s}.edge.hl{stroke:var(--lime);stroke-width:3;opacity:1;filter:drop-shadow(0 0 5px #b7f47788)}.node circle{fill:#162538;stroke:#6e829e;stroke-width:1.5;transition:.2s}.node text{fill:#dce8f8;font-size:11px;text-anchor:middle;dominant-baseline:middle;pointer-events:none;font-weight:700}.node .ranklabel{fill:#7f91a8;font-size:8px;font-weight:500}.node:hover circle{stroke:var(--cyan);stroke-width:3;filter:drop-shadow(0 0 8px #69e4ed99)}.node.selected circle{fill:#21404a;stroke:var(--lime);stroke-width:3;filter:drop-shadow(0 0 10px #b7f47788)}.node.chain circle{stroke:var(--orange);stroke-width:3}.node{cursor:pointer}.graphlegend{position:absolute;bottom:12px;left:14px;display:flex;gap:12px;flex-wrap:wrap;background:#09111bdc;border:1px solid #26364b;padding:7px 10px;border-radius:9px;font-size:10px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--cyan)}.graphactions{position:absolute;top:12px;right:12px;display:flex;gap:6px}.graphactions button{width:31px;height:31px;padding:0;background:#0b1420dd}
+.sidecol{display:grid;grid-template-rows:auto 1fr;gap:16px}.inspect{padding:17px}.inspect h3{margin:0 0 6px;font-size:17px}.inspect .sub{font-size:11px;color:var(--muted)}.nodefacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.fact{background:#0a111b;border:1px solid #223146;padding:10px;border-radius:10px}.fact small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.12em}.fact b{font-size:16px}.formula{border:1px solid #3a3562;background:#17152a;padding:12px;border-radius:11px;color:#dcd4ff;font-family:Georgia,serif;font-size:16px;overflow-wrap:anywhere}.chainlist{max-height:235px;overflow:auto;padding:8px 12px}.chainrow{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:#c4d1e2;padding:9px;border-radius:9px;font-size:11px;margin:2px 0}.chainrow:hover,.chainrow.chosen{background:#1b2b34;border-color:#4b8990;color:#eaffff}.chainrow span{color:var(--orange);font-weight:800;margin-right:8px}
+.bottomgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}.polybody{padding:18px}.poly{font:clamp(21px,3vw,32px)/1.4 Georgia,serif;color:#fff;letter-spacing:.01em;overflow-wrap:anywhere}.poly .coef{color:var(--cyan)}.poly .var{color:var(--violet);font-style:italic}.polycaption{font-size:11px;color:var(--muted);margin-top:7px}.bars{height:175px;display:flex;align-items:end;gap:clamp(6px,2vw,18px);padding:16px 10px 22px;border-bottom:1px solid #334258}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px;min-width:0}.bar{width:min(46px,80%);background:linear-gradient(180deg,#70e7ed,#7865d8);border-radius:7px 7px 2px 2px;min-height:2px;box-shadow:0 0 18px #69e4ed22}.barval{font-size:10px;color:#b9c9dc}.barlabel{font-size:10px;color:var(--muted)}.analysisrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{font-size:10px;border:1px solid #304157;border-radius:99px;padding:5px 9px;color:#b7c6d9}.pill.good{border-color:#577b3c;color:var(--lime)}.pill.warn{border-color:#805c3c;color:var(--orange)}
+.chainmath{padding:16px 18px}.chainmath p{color:var(--muted);font-size:12px}.chainterm{padding:9px 11px;border-radius:9px;background:#0b121c;border:1px solid #25344a;margin:7px 0;font:12px/1.5 ui-monospace,monospace;color:#c9d7e8;overflow-wrap:anywhere}.chainterm b{color:var(--orange)}
+.explain{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.explain article{padding:17px;border:1px solid var(--line);background:#0e1621;border-radius:14px}.explain small{color:var(--cyan);font-size:10px;letter-spacing:.14em;text-transform:uppercase}.explain h3{font-size:14px;margin:7px 0}.explain p{font-size:12px;color:var(--muted);margin:0}
+.footer{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:950px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.sidecol{grid-template-columns:1fr 1fr;grid-template-rows:auto}.bottomgrid{grid-template-columns:1fr}.graphwrap{height:500px}}
+@media(max-width:620px){.wrap{padding:14px 12px 40px}.toplinks{display:none}.hero{padding:30px 0 20px}.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:20px}.sidecol{grid-template-columns:1fr}.graphwrap{height:440px}.explain{grid-template-columns:1fr}.panelhead{align-items:flex-start}.poly{font-size:22px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="logo" href="#home" style="color:var(--text)">FAIZAN<span style="color:var(--cyan)">/</span>RESEARCH <b>LAB_01</b></a><nav><a href="#overview">Overview</a><a href="#explorer">Explorer</a><a href="#method">Method</a><a href="#paper">Paper</a><a href="https://github.com/FaizanAli7a6/matroid-analytics-lab">GitHub ↗</a></nav></div></header>
-<main class="wrap" id="home">
-<section class="hero" style="border:0;padding-top:75px"><div><div class="eyebrow">COMBINATORICS × COMPUTATION · PROJECT 001</div><h1>THE SHAPE<br>OF <span>DUAL CHOW.</span></h1><p class="lead">A computational field guide to dual Chow polynomials of matroids and posets — connecting order, algebra, and visual structure.</p><p class="micro">AN INDEPENDENT IMPLEMENTATION & EXPLORATION BY FAIZAN ALI</p><div class="actions"><a class="btn primary" href="#explorer">Launch polynomial explorer ↗</a><a class="btn" href="https://arxiv.org/abs/2605.28474" target="_blank" rel="noopener">Read source paper ↗</a></div><div class="micro">SYMPY · PYTHON · FINITE POSETS · EXACT SYMBOLIC COMPUTATION</div></div><div class="visual"><canvas id="network"></canvas><div class="floatlabel fl1">ORDER STRUCTURE / 01</div><div class="floatlabel fl2">μ(x, y) ≠ 0</div><div class="floatlabel fl3">POLYNOMIAL SPACE · Rⁿ</div></div></section>
-<section class="section" id="overview"><div class="sectionhead"><div><div class="kicker">01 / THE IDEA</div><h2>From order to polynomial.</h2></div><p>Matroids and posets encode combinatorial structure. Möbius functions and chains turn that structure into algebraic data we can compute and inspect.</p></div><div class="grid"><article class="card"><div class="num">[ A ] / STRUCTURE</div><h3>Finite posets</h3><p>Represent elements, order relations, and rank data. The implementation focuses on finite bounded examples.</p></article><article class="card"><div class="num">[ B ] / INCIDENCE</div><h3>Möbius function</h3><p>Compute the incidence-algebra Möbius function recursively over intervals in the poset.</p></article><article class="card"><div class="num">[ C ] / OUTPUT</div><h3>Dual Chow polynomial</h3><p>Apply the chain formula to selected examples using exact symbolic polynomial arithmetic.</p></article></div></section>
-<section class="section" id="explorer"><div class="sectionhead"><div><div class="kicker">02 / INTERACTIVE MODULE</div><h2>Polynomial observatory.</h2></div><p>Select one of the implemented reference examples. The display updates its exact polynomial and known numerical roots.</p></div><div class="lab"><div class="controls"><span class="pill">LIVE EXAMPLE SELECTOR</span><label for="example">Choose a computed example</label><select id="example"><option value="u23">Uniform matroid U(2,3)</option><option value="b3">Boolean lattice B₃</option><option value="u34">Uniform matroid U(3,4)</option></select><label>Object class</label><div id="className" style="font:14px var(--mono)">Uniform matroid / lattice of flats</div><label>Computation status</label><div style="color:var(--cyan);font:12px var(--mono)">● VERIFIED REFERENCE OUTPUT</div><p class="note">This front-end selector displays outputs from the project's tested examples. It is not a general-purpose online Python execution service.</p></div><div class="result"><div class="resulttop"><span>DUAL CHOW POLYNOMIAL</span><span id="rank">RANK / 2</span></div><div class="poly" id="poly">2x + 2</div><div class="resulttop"><span>NUMERICAL ROOTS</span><span class="glow">APPROX.</span></div><div class="roots" id="roots">−1.000000</div><div class="note" id="description">Uniform matroid U(2,3): exact output from the local Python implementation.</div></div></div></section>
-<section class="section" id="method"><div class="sectionhead"><div><div class="kicker">03 / COMPUTATIONAL PIPELINE</div><h2>How the lab works.</h2></div><p>The codebase is organized as a small, inspectable Python package. Each stage has a defined mathematical role.</p></div><div class="steps"><div class="step"><b>01 — MODEL</b><p>Construct a finite bounded poset with supplied rank data.</p></div><div class="step"><b>02 — INVERT</b><p>Evaluate Möbius values recursively on comparable intervals.</p></div><div class="step"><b>03 — SUM</b><p>Enumerate chains and assemble the polynomial with SymPy.</p></div><div class="step"><b>04 — INSPECT</b><p>Plot coefficients, inspect roots numerically, and test examples.</p></div></div><div class="formula">H*(x) = chain-based polynomial invariant</div></section>
-<section class="section" id="paper"><div class="sectionhead"><div><div class="kicker">04 / SOURCE & ATTRIBUTION</div><h2>Research lineage.</h2></div><span class="pill">PAPER-BASED PROJECT</span></div><div class="paper"><div class="paperbox"><strong>Dual Chow Polynomials of Matroids and Posets</strong><p>Giovanni Caiolo, Luis Ferroni, and Elena Hoster.</p><p><a href="https://arxiv.org/abs/2605.28474" target="_blank" rel="noopener">Open the original arXiv paper ↗</a></p><p class="disclaimer">This website is an independent educational and computational implementation inspired by the cited work. The paper's authors retain credit for the original mathematical results. This project does not claim to reproduce every theorem or result in the paper.</p></div><div><h3 style="margin-top:0">Scope & limitations</h3><p class="disclaimer">The current implementation covers selected finite-poset examples and uniform-matroid lattices. Numerical root calculations are exploratory, not proofs of real-rootedness. Not all constructions, theorems, or conjectures in the paper are implemented.</p><p><a href="https://github.com/FaizanAli7a6/matroid-analytics-lab/tree/main/docs">Read implementation notes & limitations ↗</a></p><p><a href="https://github.com/FaizanAli7a6/matroid-analytics-lab">Inspect source code, tests, and examples ↗</a></p></div></div></section>
-<footer class="foot"><span>DUAL / CHOW — RESEARCH LAB_01</span><span>BUILT BY FAIZAN ALI · <a href="https://github.com/FaizanAli7a6/matroid-analytics-lab">SOURCE ON GITHUB ↗</a></span></footer>
-</main>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="mark">∑</div><span>DUAL CHOW LAB</span></div><nav class="toplinks"><a href="#explorer">EXPLORER</a><a href="#theory">MATHEMATICS</a><a href="https://arxiv.org/abs/2605.28474" target="_blank" rel="noreferrer">PAPER ↗</a><a href="https://github.com/FaizanAli7a6/matroid-analytics-lab" target="_blank" rel="noreferrer">SOURCE ↗</a></nav></header>
+<section class="hero"><div><div class="eyebrow">Computational combinatorics · interactive research</div><h1>See the structure.<br><span>Watch the polynomial emerge.</span></h1><p>An interactive laboratory for finite ranked posets and dual Chow polynomials. Explore the Hasse diagram, inspect Möbius values, trace maximal chains, and calculate the polynomial from the underlying order structure.</p></div><aside class="hero-note"><strong>Live computation · not a static demo</strong><p>Change the poset, select an element, or inspect a chain. The diagram and exact integer polynomial are generated from the same finite-poset data in your browser.</p></aside></section>
+<section id="explorer">
+<div class="toolbar"><div class="selectwrap"><label for="example">Poset</label><select id="example"><option value="u34">Uniform matroid U(3,4) · flats</option><option value="u23">Uniform matroid U(2,3) · flats</option><option value="b3">Boolean lattice B₃</option><option value="b2">Boolean lattice B₂</option></select></div><button class="btn" id="reset">Reset view</button><button class="btn" id="toggleLabels">Toggle labels</button><button class="btn primary" id="nextChain">Trace a chain ↗</button></div>
+<div class="metrics"><div class="metric"><small>Poset elements</small><strong id="mElements">12</strong><em>vertices in Hasse diagram</em></div><div class="metric"><small>Cover relations</small><strong id="mEdges">24</strong><em>Hasse edges</em></div><div class="metric"><small>Maximal chains</small><strong id="mChains">12</strong><em>bottom to top</em></div><div class="metric"><small>Poset rank</small><strong id="mRank">3</strong><em>weak rank of interval</em></div></div>
+<div class="grid">
+<div class="panel"><div class="panelhead"><div><h2>01 / Hasse diagram</h2><p>Click a vertex to inspect its interval. Drag to pan · scroll to zoom.</p></div><span class="tag" id="graphTag">U(3,4) FLAT LATTICE</span></div><div class="graphwrap" id="graphwrap"><svg id="graph" viewBox="0 0 800 540" role="img" aria-label="Interactive Hasse diagram"><g id="viewport"><g id="edges"></g><g id="nodes"></g></g></svg><div class="graphactions"><button class="btn" id="zoomIn">+</button><button class="btn" id="zoomOut">−</button><button class="btn" id="fit">⌖</button></div><div class="graphlegend"><span><i class="dot"></i>poset element</span><span><i class="dot" style="background:var(--lime)"></i>selected</span><span><i class="dot" style="background:var(--orange)"></i>active chain</span></div></div></div>
+<div class="sidecol">
+<div class="panel"><div class="panelhead"><div><h2>02 / Element inspector</h2><p>Local data from the selected interval</p></div><span class="tag">LIVE</span></div><div class="inspect"><h3 id="selectedName">Top element E</h3><div class="sub" id="selectedDesc">Maximum element · rank 3</div><div class="nodefacts"><div class="fact"><small>Rank</small><b id="selectedRank">3</b></div><div class="fact"><small>μ(⊥, element)</small><b id="selectedMu">−3</b></div><div class="fact"><small>Lower interval size</small><b id="selectedInterval">12</b></div><div class="fact"><small>Below this element</small><b id="selectedBelow">11</b></div></div><div class="formula" id="selectedFormula">μ(⊥, E) = −3</div><p class="sub" style="margin:10px 0 0">The Möbius value is computed recursively from the order relation, not entered as a lookup value.</p></div></div>
+<div class="panel"><div class="panelhead"><div><h2>03 / Formula-chain explorer</h2><p>Explore chains in the Theorem 4.1 sum</p></div><span class="tag" id="chainCount">12 CHAINS</span></div><div class="chainlist" id="chainList"></div></div>
+</div>
+</div>
+<div class="bottomgrid">
+<div class="panel"><div class="panelhead"><div><h2>04 / Dual Chow polynomial</h2><p>Computed using the chain formula · Theorem 4.1</p></div><span class="tag">EXACT INTEGER COEFFICIENTS</span></div><div class="polybody"><div class="poly" id="polynomial">3x² + 11x + 3</div><div class="polycaption" id="polyMeta">Degree 2 · coefficients shown in descending order</div><div class="analysisrow" id="properties"></div><div style="margin-top:17px;font-size:11px;color:var(--muted)">Coefficient profile</div><div class="bars" id="bars"></div></div></div>
+<div class="panel"><div class="panelhead"><div><h2>05 / Chain contribution</h2><p>How one maximal chain contributes to the sum</p></div><span class="tag">THEOREM 4.1</span></div><div class="chainmath"><div class="formula" id="chainFormula">H*ₚ(x) = (−1)ʳ Σ μ(⊥,c₀) ∏ μ(cᵢ₋₁,cᵢ) · (xᵈ − x)/(x−1)</div><p id="chainExplanation">Select a chain to see its interval Möbius values, rank jumps and polynomial contribution.</p><div id="chainTerms"></div></div></div>
+</div>
+</section>
+<section id="theory" class="explain">
+<article><small>Concept 01</small><h3>Finite ranked poset</h3><p>A partially ordered set with a minimum, maximum and rank function. The Hasse diagram draws only cover relations, keeping the order structure readable.</p></article>
+<article><small>Concept 02</small><h3>Möbius function</h3><p>For x &lt; y, μ(x,y) = −Σ μ(x,z), summing over x ≤ z &lt; y. The explorer computes these values recursively for every interval.</p></article>
+<article><small>Concept 03</small><h3>Dual Chow polynomial</h3><p>Theorem 4.1 expresses H*ₚ(x) as a sum over chains. Each chain contributes a product of interval Möbius values and rank-dependent factors.</p></article>
+</section>
+<footer class="footer"><span>Independent educational implementation inspired by Caiolo, Ferroni & Hoster, <i>Dual Chow Polynomials of Matroids and Posets</i> (2026).</span><span><a href="https://arxiv.org/abs/2605.28474" target="_blank" rel="noreferrer">Read the paper ↗</a> · <a href="https://github.com/FaizanAli7a6/matroid-analytics-lab" target="_blank" rel="noreferrer">View source ↗</a></span></footer>
+</div>
 <script>
-const data={u23:{poly:'2x + 2',roots:'−1.000000',rank:'RANK / 2',name:'Uniform matroid / lattice of flats',desc:'Uniform matroid U(2,3): exact output from the local Python implementation.'},b3:{poly:'x² + 4x + 1',roots:'−3.732051, −0.267949',rank:'RANK / 3',name:'Boolean lattice',desc:'Boolean lattice B₃: exact polynomial; roots shown as numerical approximations.'},u34:{poly:'3x² + 11x + 3',roots:'−3.369924, −0.296743',rank:'RANK / 3',name:'Uniform matroid / lattice of flats',desc:'Uniform matroid U(3,4): exact polynomial; roots shown as numerical approximations.'}};
-document.getElementById('example').addEventListener('change',e=>{const d=data[e.target.value];document.getElementById('poly').textContent=d.poly;document.getElementById('roots').textContent=d.roots;document.getElementById('rank').textContent=d.rank;document.getElementById('className').textContent=d.name;document.getElementById('description').textContent=d.desc;});
-const c=document.getElementById('network'),ctx=c.getContext('2d');let pts=[],w,h,raf;function resize(){const r=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);pts=Array.from({length:38},(_,i)=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:i%7===0?3:1.5}));}function draw(){ctx.clearRect(0,0,w,h);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],dist=Math.hypot(a.x-b.x,a.y-b.y);if(dist<125){ctx.strokeStyle=`rgba(112,225,220,${.18*(1-dist/125)})`;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}for(const p of pts){ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.r>2?'#a99bff':'#70e1dc';ctx.shadowBlur=p.r>2?14:5;ctx.shadowColor=ctx.fillStyle;ctx.fill();}ctx.shadowBlur=0;raf=requestAnimationFrame(draw);}window.addEventListener('resize',resize);resize();draw();
+const $=id=>document.getElementById(id);
+const examples={
+ u34:{name:"U(3,4) flat lattice",rank:3,kind:"uniform",n:4,r:3},
+ u23:{name:"U(2,3) flat lattice",rank:2,kind:"uniform",n:3,r:2},
+ b3:{name:"Boolean lattice B₃",rank:3,kind:"boolean",n:3},
+ b2:{name:"Boolean lattice B₂",rank:2,kind:"boolean",n:2}
+};
+let P=null,selected=null,activeChain=null,chainIndex=0,showLabels=true,scale=1,tx=0,ty=0,drag=null;
+const keySet=s=>s.join(",");
+function buildPoset(spec){
+ let nodes=[];
+ if(spec.kind==="uniform"){
+  const n=spec.n,r=spec.r;
+  for(let k=0;k<r;k++)for(let mask=0;mask<(1<<n);mask++)if(pop(mask)===k){let s=[];for(let i=0;i<n;i++)if(mask>>i&1)s.push(i+1);nodes.push({id:keySet(s)||"⊥",label:s.length?s.join(""):"∅",rank:k,set:s,top:false});}
+  nodes.push({id:"⊤",label:"E",rank:r,set:Array.from({length:n},(_,i)=>i+1),top:true});
+ }else{
+  const n=spec.n;
+  for(let mask=0;mask<(1<<n);mask++){let s=[];for(let i=0;i<n;i++)if(mask>>i&1)s.push(i+1);nodes.push({id:keySet(s)||"⊥",label:s.length?s.join(""):"∅",rank:s.length,set:s,top:false});}
+ }
+ const byId=new Map(nodes.map(v=>[v.id,v]));
+ const leq=(a,b)=>{if(a.id==="⊤")return b.id==="⊤";if(b.id==="⊤")return true;return a.set.every(x=>b.set.includes(x));};
+ const less=(a,b)=>a.id!==b.id&&leq(a,b);
+ const edges=[];
+ for(const a of nodes)for(const b of nodes)if(less(a,b)&&b.rank===a.rank+1)edges.push([a.id,b.id]);
+ // The uniform lattice has all rank jumps one in its cover relations.
+ const below=(a,b)=>leq(a,b);
+ const intervals=new Map();
+ function mu(a,b){
+  const k=a.id+"|"+b.id;if(intervals.has(k))return intervals.get(k);
+  if(a.id===b.id){intervals.set(k,1);return 1;}
+  let sum=0;for(const z of nodes)if(below(a,z)&&z.id!==b.id&&below(z,b))sum+=mu(a,z);
+  intervals.set(k,-sum);return -sum;
+ }
+ function allChains(start,end){
+  const out=[];
+  function rec(cur,path){if(cur.id===end.id){out.push([...path]);return;}
+   for(const [u,v] of edges)if(u===cur.id)rec(byId.get(v),[...path,byId.get(v)]);
+  }
+  rec(start,[start]);return out;
+ }
+ const bottom=byId.get("⊥"),top=byId.get("⊤")||nodes.reduce((a,b)=>a.rank>b.rank?a:b);
+ const chains=allChains(bottom,top);
+ const formulaChains=[];
+ function formulaRec(cur,path){
+  if(cur.id===top.id){formulaChains.push([...path]);return;}
+  for(const v of nodes)if(less(cur,v))formulaRec(v,[...path,v]);
+ }
+ for(const v of nodes)formulaRec(v,[v]);
+ return {nodes,edges,byId,leq,less,mu,bottom,top,chains,formulaChains,rank:spec.rank||spec.r||spec.n,name:spec.name};
+}
+function pop(n){let c=0;while(n){n&=n-1;c++;}return c;}
+function add(a,b){let o=Array(Math.max(a.length,b.length)).fill(0);for(let i=0;i<o.length;i++)o[i]=(a[i]||0)+(b[i]||0);return trim(o)}
+function mul(a,b){let o=Array(a.length+b.length-1).fill(0);a.forEach((v,i)=>b.forEach((w,j)=>o[i+j]+=v*w));return trim(o)}
+function scalePoly(a,k){return trim(a.map(v=>v*k))}
+function trim(a){while(a.length>1&&a[a.length-1]===0)a.pop();return a}
+function factor(d){let a=Array(d).fill(0);for(let i=1;i<d;i++)a[i]=1;return a.length?trim(a):[0]}
+function polynomialFor(){
+ let total=[0];const terms=[];
+ for(const chain of P.formulaChains){
+  let c=P.mu(P.bottom,chain[0]),prod=[1],bits=[];
+  const initialMu=c;
+  for(let i=1;i<chain.length;i++){const a=chain[i-1],b=chain[i],m=P.mu(a,b),d=b.rank-a.rank;c*=m;prod=mul(prod,factor(d));bits.push({a,b,m,d});}
+  const signed=scalePoly(prod,((P.rank%2)?-1:1)*c);
+  total=add(total,signed);
+  terms.push({chain,intervals:bits,initialMu,coefficient:c,polynomial:signed});
+ }
+ return {poly:trim(total),terms};
+}
+function fmtPoly(a){
+ let parts=[];for(let i=a.length-1;i>=0;i--){let c=a[i];if(!c)continue;let sign=c<0?" − ":" + ",v=Math.abs(c),term=i===0?String(v):i===1?(v===1?"x":v+"x"):(v===1?"x"+sup(i):v+"x"+sup(i));if(!parts.length)parts.push((c<0?"−":"")+term);else parts.push(sign+term);}
+ return parts.join("")||"0";
+}
+function sup(n){return String(n).replace(/[0-9]/g,d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[+d])}
+function coords(){
+ const W=800,H=540,levels=Array.from({length:P.rank+1},(_,r)=>P.nodes.filter(n=>n.rank===r));
+ const pos=new Map();
+ levels.forEach((arr,r)=>{const y=H-54-r*(H-108)/Math.max(1,P.rank);arr.forEach((v,i)=>{let x= W/2+(i-(arr.length-1)/2)*Math.min(92,650/Math.max(1,arr.length));pos.set(v.id,{x,y});});});
+ return pos;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function draw(){
+ const pos=coords(),edges=$("edges"),nodes=$("nodes");
+ edges.innerHTML=P.edges.map(([a,b])=>{const p=pos.get(a),q=pos.get(b),hl=activeChain&&activeChain.some((v,i)=>i<activeChain.length-1&&v.id===a&&activeChain[i+1].id===b);return `<line class="edge ${hl?"hl":""}" x1="${p.x}" y1="${p.y-15}" x2="${q.x}" y2="${q.y+15}"/>`;}).join("");
+ nodes.innerHTML=P.nodes.map(v=>{const p=pos.get(v.id),sel=selected&&selected.id===v.id,chain=activeChain&&activeChain.some(c=>c.id===v.id);return `<g class="node ${sel?"selected":""} ${chain?"chain":""}" data-id="${esc(v.id)}" transform="translate(${p.x},${p.y})"><circle r="17"/><text y="1">${showLabels?esc(v.label):""}</text><text class="ranklabel" y="29">r${v.rank}</text></g>`;}).join("");
+ nodes.querySelectorAll(".node").forEach(g=>g.addEventListener("click",()=>{selected=P.byId.get(g.dataset.id);updateInspector();draw();}));
+ $("viewport").setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`);
+}
+function renderChainList(){
+ $("chainCount").textContent=P.formulaChains.length+" CHAINS";
+ $("chainList").innerHTML=P.formulaChains.map((c,i)=>`<button class="chainrow ${activeChain===c?"chosen":""}" data-i="${i}"><span>${String(i+1).padStart(2,"0")}</span>${c.map(v=>v.label).join("  →  ")}</button>`).join("");
+ $("chainList").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>chooseChain(+b.dataset.i)));
+}
+function chooseChain(i){
+ chainIndex=i%P.formulaChains.length;activeChain=P.formulaChains[chainIndex];selected=activeChain[activeChain.length-1];renderChainList();draw();renderChainMath();
+}
+function updateInspector(){
+ const v=selected||P.top;selected=v;
+ const below=P.nodes.filter(n=>P.leq(n,v)),mu=P.mu(P.bottom,v);
+ $("selectedName").textContent=v.id==="⊤"?"Top element E":v.label==="∅"?"Bottom element ∅":"Element "+v.label;
+ $("selectedDesc").textContent=(v.id==="⊤"?"Maximum":v.id==="⊥"?"Minimum":"Poset element")+" · rank "+v.rank;
+ $("selectedRank").textContent=v.rank;$("selectedMu").textContent=mu;
+ $("selectedInterval").textContent=below.length;$("selectedBelow").textContent=below.length-1;
+ $("selectedFormula").textContent=`μ(∅, ${v.label}) = ${mu}`;
+}
+function renderPolynomial(){
+ const {poly,terms}=polynomialFor();P.result={poly,terms};
+ $("polynomial").textContent=fmtPoly(poly);
+ $("polyMeta").textContent=`Degree ${poly.length-1} · ${terms.length} maximal-chain contributions · exact integer arithmetic`;
+ const vals=poly.filter((v,i)=>i<poly.length);const abs=vals.map(Math.abs),max=Math.max(1,...abs);
+ $("bars").innerHTML=poly.map((v,i)=>({v,i})).filter(x=>x.v!==0).map(({v,i})=>`<div class="barcol"><div class="barval">${v}</div><div class="bar" style="height:${Math.max(3,Math.abs(v)/max*112)}px"></div><div class="barlabel">${i===0?"1": "x"+(i===1?"":sup(i))}</div></div>`).join("");
+ const sym=poly.every((v,i)=>v===poly[poly.length-1-i]),nonneg=poly.every(v=>v>=0),unimodal=(()=>{let peaked=false,last=-Infinity;for(const v of poly){if(v<last)peaked=true;if(peaked&&v>last)return false;last=v;}return true;})();
+ $("properties").innerHTML=`<span class="pill ${sym?"good":"warn"}">${sym?"✓":"–"} coefficient symmetry</span><span class="pill ${nonneg?"good":"warn"}">${nonneg?"✓":"–"} nonnegative coefficients</span><span class="pill ${unimodal?"good":"warn"}">${unimodal?"✓":"–"} coefficient unimodality</span>`;
+}
+function renderChainMath(){
+ const c=activeChain||P.formulaChains[0],term=P.result.terms.find(t=>t.chain===c)||P.result.terms[0];
+ const chunks=[`μ(∅, ${c[0].label}) = ${term.initialMu}`,...term.intervals.map(({a,b,m,d})=>`μ(${a.label}, ${b.label}) = ${m}; rank jump d=${d}; factor = ${fmtPoly(factor(d))}`)];
+ $("chainExplanation").textContent=`Selected chain: ${c.map(v=>v.label).join(" < ")}. Initial μ(∅, c₀) = ${term.initialMu}; product of all interval Möbius values = ${term.coefficient/term.initialMu}; the global sign is ${P.rank%2?"−1":"+1"} because the poset rank is ${P.rank}.`;
+ $("chainTerms").innerHTML=chunks.map((s,i)=>`<div class="chainterm"><b>Interval ${i+1}</b> · ${esc(s)}</div>`).join("")+`<div class="chainterm" style="border-color:#557b50;color:#d9ffca"><b>Contribution</b> · ${fmtPoly(term.polynomial)}</div>`;
+}
+function loadExample(id){
+ const spec=examples[id];P=buildPoset(spec);selected=P.top;activeChain=P.formulaChains[0];chainIndex=0;scale=1;tx=0;ty=0;
+ $("graphTag").textContent=spec.name.toUpperCase();$("mElements").textContent=P.nodes.length;$("mEdges").textContent=P.edges.length;$("mChains").textContent=P.chains.length;$("mRank").textContent=P.rank;
+ renderChainList();updateInspector();renderPolynomial();renderChainMath();draw();
+}
+$("example").addEventListener("change",e=>loadExample(e.target.value));
+$("reset").onclick=()=>{scale=1;tx=0;ty=0;draw();};
+$("toggleLabels").onclick=()=>{showLabels=!showLabels;draw();};
+$("nextChain").onclick=()=>chooseChain(chainIndex+1);
+function zoom(f){scale=Math.max(.55,Math.min(2.4,scale*f));draw();}
+$("zoomIn").onclick=()=>zoom(1.18);$("zoomOut").onclick=()=>zoom(.84);$("fit").onclick=()=>{scale=1;tx=0;ty=0;draw();};
+const svg=$("graph");
+svg.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.08:.92);},{passive:false});
+svg.addEventListener("pointerdown",e=>{if(e.target.closest(".node"))return;drag={x:e.clientX,y:e.clientY,tx,ty};svg.classList.add("dragging");svg.setPointerCapture(e.pointerId);});
+svg.addEventListener("pointermove",e=>{if(!drag)return;const r=svg.getBoundingClientRect();tx=drag.tx+(e.clientX-drag.x)*800/r.width;ty=drag.ty+(e.clientY-drag.y)*540/r.height;draw();});
+svg.addEventListener("pointerup",()=>{drag=null;svg.classList.remove("dragging");});
+loadExample("u34");
 </script>
-</body></html>
+</body>
+</html>
