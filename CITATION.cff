@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the repository and the research paper listed in README.md."
+title: "dual-chow-lab"
+type: software
+version: 0.1.0
+date-released: 2026-12-11
+abstract: "An independent educational implementation and visualization tool for selected dual Chow polynomial computations."

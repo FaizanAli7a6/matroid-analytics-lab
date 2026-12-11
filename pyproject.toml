@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dual-chow-lab"
+version = "0.1.0"
+description = "An independent computational exploration of dual Chow polynomials of finite ranked posets and selected matroids."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Independent educational implementation"}]
+dependencies = [
+  "sympy>=1.12",
+  "networkx>=3.2",
+  "matplotlib>=3.8",
+  "streamlit>=1.32"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
